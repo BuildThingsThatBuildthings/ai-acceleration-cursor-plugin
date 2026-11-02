@@ -1,16 +1,18 @@
 # AI Acceleration for Cursor
 
-AI Acceleration brings the business context you've saved in your AI Acceleration account into your chats, so drafts start from your business instead of a blank page.
+AI Acceleration brings the business context saved in your AI Acceleration account into your chats, so drafts start from your business instead of a blank page.
 
-Your Context Cards hold who you are, how you write, how you like to work, and the guardrails you've set. In your AI Acceleration portal, you choose which cards, roadmaps, and onboarding sessions this connection can use. Cards, roadmaps, and sessions you haven't selected stay private.
+Your Context Cards hold who you are, how you write, how you like to work, and the guardrails you've set. Connect AI Acceleration in Cursor and it can read all your Context Cards, including new ones.
 
 ## What you can do
 
-- Read the Context Cards you connected, so listing copy, client follow-ups, and updates use your voice.
-- Continue the onboarding started in your account: review your audit, answer the three starting questions, bring reviewed context from your existing AI, and complete your business profile. Your exact corrections and sources stay with the same selected business. You confirm the final profile in your portal.
-- Get your About Me, Brand Voice, and Working Style files as Markdown, compiled from the facts you've approved.
-- Write a listing description from the confirmed facts in your saved private listing, then save it to your account as a new private draft. You review that exact saved version in your portal before you use it.
-- If you have a published learning roadmap, see its modules and your saved work, work through a module's next step, and get your roadmap PDF when one is in your portal library.
+- Build and update your Context Cards right in Cursor. It shows each change first and saves only after you say yes. Edits can be undone; deleting a card is permanent.
+- Cursor can build your business profile with you one question at a time, bring in context from the AI you already use, and save the profile once you confirm it in the chat.
+- Write listing copy, client follow-ups and updates in your voice, from your cards.
+- Cursor can find a prompt in your AI Acceleration prompt library and fill it in from your Context Cards.
+- When your saved private listing has confirmed facts, Cursor can write a listing description from those facts and save it to your account as a private draft. You review the exact saved version and can approve it right in the chat.
+- If you have a learning roadmap, see its modules and your saved work, and work through a module's next step.
+- Cursor can show you what it can use and change it when you ask: limit it to certain cards, turn saving on or off, or turn its access off.
 
 ## Who it's for
 
@@ -20,24 +22,22 @@ Real estate professionals with an AI Acceleration account.
 
 - It doesn't send email or texts, post to social media, change a CRM, or publish anything.
 - It doesn't value property, run a CMA, pull MLS data, or read photos or web pages.
-- It can't approve facts or drafts for you. You approve them in your portal.
-- It reads only what you connected, for your own account. Disconnect it anytime in your AI Acceleration portal, and its next request is refused.
+- It never changes a card or approves anything until you say yes.
+- It works only with your own account.
 
 You're responsible for everything you publish. Check every fact and every Fair Housing question before a draft goes public.
 
 ## Set it up
 
-1. Sign in to your AI Acceleration portal at [students.aiacceleration.ai](https://students.aiacceleration.ai).
-2. Open **Context Cards → Connect your AI** and choose **Cursor**. Tick the exact cards and roadmaps it may read, then select **Save access**. Nothing is selected until you tick it.
-3. Install **AI Acceleration** from the Cursor Marketplace.
-4. In Cursor, open the MCP settings, find AI Acceleration, and sign in with the account you use in the portal. Allow access.
-5. Ask: "List my connected Context Cards. Read my Brand Voice card and tell me when it was last saved."
+1. Install **AI Acceleration** from the Cursor Marketplace.
+2. In Cursor, open **Customize → MCPs**, find **ai-acceleration** and select **Authenticate**.
+3. Sign in with your AI Acceleration account, then select **Allow**.
+4. Start a chat and try one of these:
+   - Set up my AI Acceleration account and business profile here.
+   - Use my Context Cards to write a follow-up to a buyer who toured a home yesterday.
+   - Find a prompt for my weekly seller update and fill it in from my cards.
 
-Try these next:
-
-- Use my Context Cards to write a follow-up to a buyer who toured a home yesterday.
-- Write a listing description in my voice from these facts: 3 bed, 2 bath, new roof, fenced yard.
-- Continue the real estate onboarding I started in my AI Acceleration account.
+Everything else happens in the chat. To see or change what Cursor can use, ask it: "What can you use in my AI Acceleration account?"
 
 ## Configuration
 
@@ -45,13 +45,14 @@ There are no API keys to set and no variables to fill in.
 
 - **Server:** `https://mcp.aiacceleration.ai/mcp/context-cards` (streamable HTTP).
 - **Sign-in:** OAuth 2.0 with PKCE through your AI Acceleration account. The client ID in `mcp.json` is a public client ID. It has no secret.
-- **Scopes:** `context-cards:read`, `learning:read`, `onboarding:read` and `onboarding:write` for the tools; `openid` and `offline_access` so Cursor can stay signed in without asking again.
+- **Scopes:**
+  - `context-cards:read` and `learning:read` let Cursor read your cards and roadmap.
+  - `onboarding:read` and `onboarding:write` let it read your business profile and save the changes you say yes to.
+  - `openid` and `offline_access` keep Cursor signed in without asking again.
 
-The `onboarding:write` scope only lets your AI save onboarding answers and private listing drafts as drafts for your review. It can't approve them.
+## Turn it off
 
-## Disconnect
-
-Open **Context Cards → Connect your AI** in the portal and select **Disconnect access**. Its next request is refused. You can also remove the plugin from Cursor at any time.
+Ask Cursor to turn its access off, or remove the plugin from Cursor at any time.
 
 ## What's in this repository
 
@@ -59,8 +60,10 @@ Open **Context Cards → Connect your AI** in the portal and select **Disconnect
 | --- | --- |
 | `.cursor-plugin/plugin.json` | Plugin manifest |
 | `mcp.json` | The AI Acceleration MCP server and its sign-in settings |
-| `skills/get-started/SKILL.md` | How your AI continues your real estate onboarding |
-| `skills/use-my-context/SKILL.md` | How your AI drafts from your connected Context Cards |
+| `skills/get-started/SKILL.md` | Set up the account and build the business profile in the chat |
+| `skills/use-my-context/SKILL.md` | Draft from your Context Cards |
+| `skills/manage-my-cards/SKILL.md` | Create, edit, undo or delete cards, and change what Cursor can use |
+| `skills/find-a-prompt/SKILL.md` | Find a prompt in the library and fill it in from your cards |
 | `assets/logo.png` | Plugin logo (512 x 512 PNG) |
 
 The server runs on AI Acceleration's own infrastructure. This repository holds the plugin files only.

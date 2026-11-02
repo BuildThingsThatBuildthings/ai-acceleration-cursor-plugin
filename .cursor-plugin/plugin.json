@@ -1,7 +1,7 @@
 {
   "name": "ai-acceleration",
   "version": "1.0.0",
-  "description": "Use the Context Cards, business onboarding, private listing drafts, and learning roadmap saved in your AI Acceleration account.",
+  "description": "Use and update the Context Cards, business profile, prompt library, private listing drafts and learning roadmap in your AI Acceleration account, right in the chat.",
   "author": {
     "name": "Build Things That Build Things, LLC (doing business as AI Acceleration)",
     "email": "support@aiacceleration.ai"
@@ -17,6 +17,7 @@
     "brand voice",
     "client follow-up",
     "business onboarding",
+    "prompt library",
     "learning roadmap"
   ],
   "logo": "assets/logo.png"
